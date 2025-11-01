@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrizeGiveaway - Win Amazing Prizes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .prize-card {
+            text-align: center;
+            padding: 25px 15px;
+            transition: transform 0.3s;
+        }
+        
+        .prize-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .prize-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 10px;
+            margin: 0 auto 15px;
+            background: linear-gradient(45deg, var(--accent), var(--warning));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .prize-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .prize-description {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background: #ff2d7a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: var(--accent);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .membership-tiers {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .tier {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .tier.active {
+            background: var(--accent);
+        }
+        
+        .tier-name {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .tier-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-list i {
+            color: var(--accent);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .stat {
+            flex: 1;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .leaderboard-position {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .leaderboard-user {
+            flex: 1;
+        }
+        
+        .leaderboard-points {
+            font-weight: bold;
+        }
+        
+        .notification {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--warning);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-content {
+            flex: 1;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .notification-message {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(33, 37, 41, 0.95);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-item.active {
+            opacity: 1;
+            color: var(--accent);
+        }
+        
+        .nav-item i {
+            font-size: 1.2rem;
+        }
+        
+        .admin-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .admin-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .analytics-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .analytics-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .analytics-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            background: var(--success);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .payment-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option.active {
+            background: var(--accent);
+        }
+        
+        .payment-option i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-gift"></i>
+                <span>PrizeGiveaway</span>
+            </div>
+            <div class="user-avatar">
+                JS
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="giveaways">Giveaways</div>
+            <div class="tab" data-tab="leaderboard">Leaderboard</div>
+            <div class="tab" data-tab="profile">Profile</div>
+        </div>
+        
+        <div class="tab-content active" id="giveaways">
+            <div class="card prize-card">
+                <div class="prize-image">
+                    <i class="fas fa-laptop"></i>
+                </div>
+                <h2 class="prize-title">MacBook Pro 16"</h2>
+                <p class="prize-description">Brand new MacBook Pro with M2 chip. 1TB SSD, 32GB RAM.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Hours Left</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1,247</div>
+                        <div class="stat-label">Entries</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">$5</div>
+                        <div class="stat-label">Per Entry</div>
+                    </div>
+                </div>
+                <button class="btn" id="enter-btn">Enter Giveaway</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-crown"></i> Membership Tiers</h2>
+                <div class="membership-tiers">
+                    <div class="tier">
+                        <div class="tier-name">Bronze</div>
+                        <div class="tier-price">$9.99/mo</div>
+                    </div>
+                    <div class="tier active">
+                        <div class="tier-name">Silver</div>
+                        <div class="tier-price">$19.99/mo</div>
+                    </div>
+                    <div class="tier">
+                        <div class="tier-name">Gold</div>
+                        <div class="tier-price">$29.99/mo</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary">Upgrade Membership</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-bell"></i> Notifications</h2>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">New Giveaway Available</div>
+                        <div class="notification-message">iPhone 15 Pro Max giveaway starts in 2 hours</div>
+                    </div>
+                </div>
+                <div class="notification">
+                    <div class="notification-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">Referral Bonus</div>
+                        <div class="notification-message">You earned 50 points from a friend's entry</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="leaderboard">
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-trophy"></i> Top Participants</h2>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-position">1</div>
+                    <div class="leaderboard-user">Sarah Johnson</div>
+                    <div class="leaderboard-points">2,450 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-position">2</div>
+                    <div class="leaderboard-user">Mike Chen</div>
+                    <div class="leaderboard-points">2,120 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-position">3</div>
+                    <div class="leaderboard-user">Alex Rodriguez</div>
+                    <div class="leaderboard-points">1,980 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-position">4</div>
+                    <div class="leaderboard-user">You</div>
+                    <div class="leaderboard-points">1,750 pts</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-position">5</div>
+                    <div class="leaderboard-user">Jessica Williams</div>
+                    <div class="leaderboard-points">1,620 pts</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Your Stats</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Entries</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Referrals</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1,750</div>
+                        <div class="stat-label">Points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="profile">
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-user"></i> Your Profile</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">Silver</div>
+                        <div class="stat-label">Membership</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">4</div>
+                        <div class="stat-label">Referrals</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1,750</div>
+                        <div class="stat-label">Points</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" style="margin-top: 15px;">Edit Profile</button>
+            </div>
+            
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-share-alt"></i> Refer Friends</h2>
+                <p style="margin-bottom: 15px; opacity: 0.8;">Share your referral code and earn 100 points for each friend who signs up!</p>
+                <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 15px; font-family: monospace; font-size: 1.2rem;">
+                    PRIZE-JS-8421
+                </div>
+                <button class="btn btn-secondary">Share Referral Code</button>
+            </div>
+            
+            <div class="card admin-panel">
+                <h2 class="admin-title"><i class="fas fa-cog"></i> Admin Dashboard</h2>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-value">1,247</div>
+                        <div class="analytics-label">Total Entries</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-value">$6,235</div>
+                        <div class="analytics-label">Revenue</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-value">342</div>
+                        <div class="analytics-label">New Users</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-value">68%</div>
+                        <div class="analytics-label">Engagement</div>
+                    </div>
+                </div>
+                <button class="btn">View Full Analytics</button>
+            </div>
+        </div>
+        
+        <div id="payment-modal" class="card hidden">
+            <h2 class="section-title"><i class="fas fa-credit-card"></i> Complete Your Entry</h2>
+            <p style="margin-bottom: 20px;">You're entering the MacBook Pro giveaway. Complete your payment to secure your entry.</p>
+            
+            <div class="payment-options">
+                <div class="payment-option active">
+                    <i class="fab fa-cc-stripe"></i>
+                    <div>Stripe</div>
+                </div>
+                <div class="payment-option">
+                    <i class="fab fa-cc-apple-pay"></i>
+                    <div>Apple Pay</div>
+                </div>
+                <div class="payment-option">
+                    <i class="fab fa-google-pay"></i>
+                    <div>Google Pay</div>
+                </div>
+            </div>
+            
+            <button class="btn" id="complete-payment">Pay $5.00 & Enter</button>
+            <button class="btn btn-secondary" style="margin-top: 10px;" id="cancel-payment">Cancel</button>
+        </div>
+        
+        <div id="success-message" class="success-message hidden">
+            <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 10px;"></i>
+            <h3>Entry Successful!</h3>
+            <p>You've been entered into the MacBook Pro giveaway. Good luck!</p>
+        </div>
+    </div>
+    
+    <div class="bottom-nav">
+        <div class="nav-item active" data-tab="giveaways">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" data-tab="leaderboard">
+            <i class="fas fa-trophy"></i>
+            <span>Leaderboard</span>
+        </div>
+        <div class="nav-item" data-tab="profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </div>
+        <div class="nav-item">
+            <i class="fas fa-gift"></i>
+            <span>My Entries</span>
+        </div>
+    </div>
+
+    <script>
+        // Tab navigation functionality
+        document.querySelectorAll('.tab, .nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const tabName = this.getAttribute('data-tab');
+                
+                // Update tabs
+                document.querySelectorAll('.tab').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.querySelector(`.tab[data-tab="${tabName}"]`).classList.add('active');
+                
+                // Update tab content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabName).classList.add('active');
+                
+                // Update bottom nav
+                document.querySelectorAll('.nav-item').forEach(navItem => {
+                    navItem.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Enter giveaway button functionality
+        document.getElementById('enter-btn').addEventListener('click', function() {
+            document.getElementById('payment-modal').classList.remove('hidden');
+        });
+        
+        // Cancel payment functionality
+        document.getElementById('cancel-payment').addEventListener('click', function() {
+            document.getElementById('payment-modal').classList.add('hidden');
+        });
+        
+        // Complete payment functionality
+        document.getElementById('complete-payment').addEventListener('click', function() {
+            document.getElementById('payment-modal').classList.add('hidden');
+            document.getElementById('success-message').classList.remove('hidden');
+            
+            // Hide success message after 5 seconds
+            setTimeout(function() {
+                document.getElementById('success-message').classList.add('hidden');
+            }, 5000);
+        });
+        
+        // Payment option selection
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.payment-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Membership tier selection
+        document.querySelectorAll('.tier').forEach(tier => {
+            tier.addEventListener('click', function() {
+                document.querySelectorAll('.tier').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Simulate loading time
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.body.style.opacity = 1;
+            }, 300);
+        });
+    </script>
+</body>
+</html>
